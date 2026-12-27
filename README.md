@@ -2,7 +2,7 @@
 
 **BoseTech gateway management console and companion app.**
 
-Control your home Wi-Fi directly from your phone — no browser logins, no complicated menus, and no typing addresses.
+Control your home Wi-Fi directly from your phone — no browser logins and no complicated menus.
 
 ---
 
