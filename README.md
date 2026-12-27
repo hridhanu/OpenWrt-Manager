@@ -20,8 +20,4 @@ Control your home Wi-Fi directly from your phone — no browser logins and no co
 ---
 
 ## Download & Verify
-
-1. Go to the **Releases** page and download the latest `BoseTech.apk` (and `SHA256SUMS` if included).
-2. Verify the integrity of the APK before installing:
-   ```sh
-   sha256sum -c SHA256SUMS
+Go to the **Releases** page and download the latest `BoseTech.apk` 
