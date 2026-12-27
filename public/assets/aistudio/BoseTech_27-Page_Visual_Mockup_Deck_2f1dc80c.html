@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoseTech — 27-Page App Visual Mockup Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-canvas: #0A192F;
+      --bg-bar: #071222;
+      --bg-card: #0F233F;
+      --bg-pill: #17345C;
+      --border-subtle: #1E3A5F;
+      --accent: #32D6EC;
+      --text-main: #E6F4F8;
+      --text-muted: #7F9BB2;
+      --ok: #2ECC71;
+      --warn: #F5A623;
+      --danger: #FF5C5C;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 0;
+      background: #040b16;
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .slide-container {
+      width: 1280px;
+      height: 720px;
+      margin: 0 auto 28px auto;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    .pill {
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+    }
+
+    .btn-cyan {
+      background: var(--accent);
+      color: #061322;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    .btn-dark {
+      background: var(--bg-pill);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #9FB6CA;
+      font-weight: 500;
+    }
+    .nav-item.active {
+      background: rgba(50, 214, 236, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(50, 214, 236, 0.45);
+      font-weight: 700;
+    }
+
+    .toggle-on {
+      width: 34px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--accent);
+      position: relative;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .toggle-on::after {
+      content: '';
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #061322;
+    }
+
+    .toggle-off {
+      width: 34px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #1D3557;
+      position: relative;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .toggle-off::after {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #7F9BB2;
+    }
+
+    .print-toolbar {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(7, 18, 34, 0.94);
+      border: 1px solid rgba(50, 214, 236, 0.45);
+      padding: 10px 14px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #0A192F !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .print-toolbar { display: none !important; }
+      .slide-container {
+        width: 1280px !important;
+        height: 720px !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .slide-container:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Export PDF Button (hidden when printing) -->
+  <div class="print-toolbar">
+    <span class="text-xs font-semibold text-[#E6F4F8]">27-Page Deck Ready</span>
+    <button onclick="window.print()" class="btn-cyan px-4 py-1.5 text-xs cursor-pointer">Export / Save as PDF</button>
+  </div>
+
+  <!-- Deck Mount -->
+  <div id="deck-root"></div>
+
+  <script>
+    // Pure BoseTech sidebar navigation definition (closed-source naming only)
+    const SIDEBAR_GROUPS = [
+      { label: 'HOME', items: ['Overview', 'Devices'] },
+      { label: 'NETWORK', items: ['Wi-Fi & Mesh', 'Internet (WAN)', 'Local Network', 'Network Segments', 'Traffic & QoS', 'Security & Shield', 'Nodes', 'VPN'] },
+      { label: 'SYSTEM', items: ['Storage & Services', 'Diagnostics & Logs', 'System & Admin'] },
+      { label: 'TOOLS', items: ['Ping Tool'] }
+    ];
+
+    function boseLogo(size = 28) {
+      return `
+        <div style="width:${size}px;height:${size}px;border-radius:8px;background:linear-gradient(135deg,#32D6EC,#0EA5E9);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="${Math.round(size * 0.62)}" height="${Math.round(size * 0.62)}" viewBox="0 0 24 24" fill="none" stroke="#061322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 9v6M9 12h6"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderSidebar(activeNav) {
+      return `
+        <aside class="w-[215px] shrink-0 bg-[#071222] border-r border-[#1E3A5F] flex flex-col justify-between p-3.5">
+          <div>
+            <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-[#1E3A5F]">
+              ${boseLogo(30)}
+              <div>
+                <div class="text-[14px] font-extrabold tracking-[0.08em] text-[#32D6EC] leading-none">BOSETECH</div>
+                <div class="text-[9px] text-[#7F9BB2] tracking-[0.12em] mt-1">GATEWAY CONSOLE</div>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${SIDEBAR_GROUPS.map(g => `
+                <div>
+                  <div class="text-[9px] font-bold tracking-[0.12em] text-[#5C7A96] px-2 mb-1">${g.label}</div>
+                  <div class="space-y-0.5">
+                    ${g.items.map(item => `
+                      <div class="nav-item ${item === activeNav ? 'active' : ''}">
+                        <span class="w-1.5 h-1.5 rounded-full ${item === activeNav ? 'bg-[#32D6EC]' : 'bg-[#325175]'}"></span>
+                        <span>${item}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="pt-2 border-t border-[#1E3A5F] text-[10px] text-[#7F9BB2] text-center font-medium">
+            Made by BoseTech
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderTopBar(pageNum, title) {
+      return `
+        <header class="h-[52px] shrink-0 bg-[#071222] border-b border-[#1E3A5F] px-5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-[13px] font-bold text-[#E6F4F8]">BoseTech Gateway</span>
+            <span class="text-[10px] mono text-[#7F9BB2] px-2 py-0.5 rounded bg-[#0F233F] border border-[#1E3A5F]">192.168.1.1</span>
+            <span class="text-[11px] text-[#7F9BB2]">• ${title}</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="px-3 py-1 rounded-lg bg-[#0F233F] border border-[#1E3A5F] text-[11px] text-[#7F9BB2]">Search Console…</div>
+            <div class="px-2.5 py-1 rounded-full bg-[#2ECC71]/15 border border-[#2ECC71]/40 text-[#2ECC71] text-[11px] font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#2ECC71]"></span> Online
+            </div>
+            <div class="btn-dark px-2.5 py-1 text-[11px]">Logout</div>
+            <span class="mono text-[10px] font-semibold text-[#32D6EC] pl-1">${pageNum} / 27</span>
+          </div>
+        </header>
+      `;
+    }
+
+    function wrapAppSlide(pageNum, title, activeNav, bodyHTML) {
+      return `
+        <section class="slide-container">
+          <div class="flex flex-1 min-h-0">
+            ${renderSidebar(activeNav)}
+            <div class="flex-1 flex flex-col min-w-0 bg-[#0A192F]">
+              ${renderTopBar(pageNum, title)}
+              <main class="flex-1 p-5 overflow-hidden flex flex-col justify-between">
+                <div class="flex-1 min-h-0">${bodyHTML}</div>
+                <footer class="pt-2.5 mt-2 border-t border-[#1E3A5F]/60 flex items-center justify-between text-[10px] text-[#7F9BB2]">
+                  <span>BoseTech Console • Page ${pageNum} of 27</span>
+                  <span class="font-semibold text-[#32D6EC]">Made by BoseTech</span>
+                </footer>
+              </main>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function subTabs(tabs, active) {
+      return `
+        <div class="flex items-center gap-2 mb-3.5 bg-[#071222] p-1.5 rounded-xl border border-[#1E3A5F] w-fit">
+          ${tabs.map(t => `
+            <span class="px-3 py-1.5 rounded-lg text-[11px] font-semibold ${t === active ? 'bg-[#32D6EC]/15 text-[#32D6EC] border border-[#32D6EC]/50' : 'text-[#9FB6CA]'}">${t}</span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // All 27 Screens
+    const slides = [];
+
+    // 1. Sign In
+    slides.push(`
+      <section class="slide-container">
+        <div class="flex-1 grid grid-cols-2 h-full">
+          <div class="bg-gradient-to-br from-[#071222] via-[#0A192F] to-[#0E2A47] p-14 flex flex-col justify-between border-r border-[#1E3A5F]">
+            <div class="flex items-center gap-3">
+              ${boseLogo(44)}
+              <div>
+                <div class="text-2xl font-extrabold tracking-[0.09em] text-[#32D6EC] leading-none">BOSETECH</div>
+                <div class="text-[11px] tracking-[0.16em] text-[#7F9BB2] mt-1">PROPRIETARY CONSOLE</div>
+              </div>
+            </div>
+            <div>
+              <h1 class="text-5xl font-extrabold leading-[1.08] text-[#E6F4F8]">Your network,<br/><span class="text-[#32D6EC]">simplified.</span></h1>
+              <p class="text-sm text-[#9FB6CA] mt-4 max-w-md leading-relaxed">Full gateway control in a clean, fast, closed-source interface engineered exclusively for everyday reliability.</p>
+              <div class="space-y-2.5 mt-7 max-w-md">
+                ${[
+                  'Signs in with your existing BoseTech admin account',
+                  'Runs entirely locally on-device — nothing leaves your LAN',
+                  'Unified Nodes fleet management from your Gateway',
+                  'Instant rollback safety on every configuration change'
+                ].map(txt => `
+                  <div class="card px-4 py-2.5 text-xs text-[#E6F4F8] flex items-center gap-3">
+                    <span class="w-5 h-5 rounded-md bg-[#32D6EC]/15 text-[#32D6EC] flex items-center justify-center font-bold">✓</span>
+                    <span>${txt}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-[#7F9BB2]">Made by BoseTech • Page 1 / 27</div>
+          </div>
+
+          <div class="bg-[#0A192F] flex items-center justify-center p-12 relative">
+            <div class="card w-[410px] p-8 shadow-2xl border-[#1E3A5F]">
+              <div class="flex justify-center mb-4">${boseLogo(52)}</div>
+              <h2 class="text-2xl font-extrabold text-center text-[#E6F4F8]">Sign in</h2>
+              <p class="text-xs text-[#7F9BB2] text-center mt-1 mb-6">Use your BoseTech admin credentials to continue.</p>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-[11px] font-semibold text-[#9FB6CA] block mb-1.5">Username</label>
+                  <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3.5 py-2.5 text-sm text-[#E6F4F8] mono">admin</div>
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-[#9FB6CA] block mb-1.5">Password</label>
+                  <div class="bg-[#071222] border border-[#32D6EC]/50 rounded-lg px-3.5 py-2.5 text-sm text-[#7F9BB2] flex justify-between">
+                    <span>••••••••••••</span><span class="text-[#32D6EC] text-xs font-semibold">Show</span>
+                  </div>
+                </div>
+                <div class="btn-cyan text-center py-3 text-sm mt-2">Sign in</div>
+              </div>
+              <div class="text-[11px] text-[#7F9BB2] text-center mt-5">Made by BoseTech</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `);
+
+    // 2. Setup Wizard
+    slides.push(wrapAppSlide(2, 'Setup Wizard', 'System & Admin', `
+      ${subTabs(['Firmware & Backup', 'Administration', 'Alerts', 'Change History', 'LED Config', 'Setup Wizard'], 'Setup Wizard')}
+      <h2 class="text-xl font-extrabold mb-1">Setup Wizard</h2>
+      <p class="text-xs text-[#7F9BB2] mb-4">Configure your BoseTech Gateway essentials in 4 simple steps.</p>
+      <div class="flex gap-2 mb-5">
+        <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#32D6EC]/15 text-[#32D6EC] border border-[#32D6EC]/50">1. Gateway & Password</span>
+        <span class="px-4 py-1.5 rounded-full text-xs font-semibold pill text-[#9FB6CA]">2. Internet</span>
+        <span class="px-4 py-1.5 rounded-full text-xs font-semibold pill text-[#9FB6CA]">3. Wi-Fi</span>
+        <span class="px-4 py-1.5 rounded-full text-xs font-semibold pill text-[#9FB6CA]">4. Summary</span>
+      </div>
+      <div class="card p-6 max-w-3xl space-y-4">
+        ${[
+          ['Hostname', 'Displayed on your network and console header', 'bosetech-gateway'],
+          ['Time zone', 'Used for Wi-Fi schedules and activity logs', 'IST (UTC+05:30) • India'],
+          ['Country / Region', 'Sets legal wireless channels and transmit power', 'IN — India'],
+          ['New admin password', 'Minimum 12 characters (leave blank to keep)', '••••••••••••••'],
+          ['Confirm password', 'Re-enter your new admin password', '••••••••••••••']
+        ].map(([lbl, sub, val]) => `
+          <div class="grid grid-cols-[1.1fr_1fr] items-center gap-4 border-b border-[#1E3A5F]/60 pb-3 last:border-0 last:pb-0">
+            <div><div class="text-xs font-bold text-[#E6F4F8]">${lbl}</div><div class="text-[11px] text-[#7F9BB2]">${sub}</div></div>
+            <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3.5 py-2 text-xs mono text-[#E6F4F8]">${val}</div>
+          </div>
+        `).join('')}
+        <div class="flex justify-end gap-2 pt-2">
+          <div class="btn-dark px-4 py-2 text-xs">Cancel</div>
+          <div class="btn-cyan px-5 py-2 text-xs">Next: Internet →</div>
+        </div>
+      </div>
+    `));
+
+    // 3. Overview
+    slides.push(wrapAppSlide(3, 'Overview', 'Overview', `
+      <div class="flex items-end justify-between mb-4">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.14em] text-[#32D6EC]">HOME</div>
+          <h2 class="text-2xl font-extrabold">Overview</h2>
+          <p class="text-xs text-[#7F9BB2]">Everything at a glance — status cards, connected devices, live speed, and system health.</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="btn-dark px-3 py-1.5 text-xs">Speed & Uptime</span>
+          <span class="btn-dark px-3 py-1.5 text-xs">Setup Wizard</span>
+          <span class="btn-cyan px-3 py-1.5 text-xs">Diagnostics</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-3.5 mb-3.5">
+        <div class="card p-4">
+          <div class="flex justify-between text-xs"><span class="font-bold">Internet (WAN)</span><span class="px-2 py-0.5 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] font-bold text-[10px]">Online</span></div>
+          <div class="text-2xl font-extrabold mono mt-2 text-[#E6F4F8]">192.168.0.210</div>
+          <div class="text-[11px] text-[#7F9BB2] mt-1">GW 192.168.0.1 • Uptime 6d 4h 23m</div>
+        </div>
+        <div class="card p-4">
+          <div class="flex justify-between text-xs"><span class="font-bold">Wi-Fi</span><span class="px-2 py-0.5 rounded-full bg-[#32D6EC]/15 text-[#32D6EC] font-bold text-[10px]">3/3 Radios</span></div>
+          <div class="text-2xl font-extrabold mt-2 text-[#E6F4F8]">BoseTech-5G</div>
+          <div class="flex gap-1.5 mt-1.5 text-[10px] font-bold">
+            <span class="px-2 py-0.5 rounded bg-[#F5A623]/20 text-[#F5A623]">2.4 GHz</span>
+            <span class="px-2 py-0.5 rounded bg-[#32D6EC]/20 text-[#32D6EC]">5 GHz</span>
+            <span class="px-2 py-0.5 rounded bg-[#A78BFA]/20 text-[#C4B5FD]">6 GHz</span>
+          </div>
+        </div>
+        <div class="card p-4">
+          <div class="flex justify-between text-xs"><span class="font-bold">Devices</span><span class="px-2 py-0.5 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] font-bold text-[10px]">11 Online</span></div>
+          <div class="text-2xl font-extrabold mt-2 text-[#E6F4F8]">11 <span class="text-xs font-normal text-[#7F9BB2]">connected now</span></div>
+          <div class="flex gap-1.5 mt-1.5 text-[10px] font-bold">
+            <span class="px-2 py-0.5 rounded bg-[#17345C] text-[#32D6EC]">9 Wi-Fi</span>
+            <span class="px-2 py-0.5 rounded bg-[#2ECC71]/15 text-[#2ECC71]">2 Wired</span>
+            <span class="px-2 py-0.5 rounded bg-[#F5A623]/15 text-[#F5A623]">4 Nodes</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-[1.5fr_0.9fr_0.9fr_1.1fr] gap-3.5 mb-3.5">
+        <div class="card p-4">
+          <div class="flex justify-between text-xs mb-2"><span class="font-bold">Live Speed</span><span class="text-[#2ECC71] font-bold">● Live • 1s</span></div>
+          <svg viewBox="0 0 320 90" class="w-full h-[85px]">
+            <path d="M0 78 Q45 72 80 56 T155 60 T230 28 T320 42" fill="none" stroke="#32D6EC" stroke-width="3"/>
+            <path d="M0 78 Q45 72 80 56 T155 60 T230 28 T320 42 L320 90 L0 90 Z" fill="rgba(50,214,236,0.12)"/>
+          </svg>
+          <div class="flex justify-between text-xs mono mt-1">
+            <span class="text-[#2ECC71] font-bold">↓ 142.5 Mbps</span>
+            <span class="text-[#32D6EC] font-bold">↑ 38.2 Mbps</span>
+          </div>
+        </div>
+        <div class="card p-4 flex flex-col justify-between">
+          <div class="text-xs font-bold">Security</div>
+          <div class="text-2xl font-extrabold mono">184<span class="text-xs text-[#7F9BB2]">/16K</span></div>
+          <div class="text-[10px] text-[#2ECC71] font-bold">Shield Active</div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold">
+            <div class="bg-[#FF5C5C]/15 text-[#FF5C5C] rounded px-2 py-1">1 Blocked</div>
+            <div class="bg-[#F5A623]/15 text-[#F5A623] rounded px-2 py-1">1 Paused</div>
+          </div>
+        </div>
+        <div class="card p-4 flex flex-col justify-between">
+          <div class="text-xs font-bold">Health</div>
+          <div class="space-y-1.5 text-[11px]">
+            <div class="flex justify-between"><span class="text-[#7F9BB2]">Nodes</span><strong>5</strong></div>
+            <div class="flex justify-between"><span class="text-[#7F9BB2]">Findings</span><strong class="text-[#F5A623]">1</strong></div>
+            <div class="flex justify-between"><span class="text-[#7F9BB2]">Critical</span><strong class="text-[#2ECC71]">0</strong></div>
+          </div>
+          <div class="px-2 py-1 rounded bg-[#2ECC71]/15 text-[#2ECC71] text-[10px] font-bold text-center">All Clear</div>
+        </div>
+        <div class="card p-4 space-y-2">
+          <div class="flex justify-between text-xs"><span class="font-bold">System</span><span class="text-[#2ECC71] font-bold mono">47°C</span></div>
+          ${[['CPU', 18, '#32D6EC'], ['RAM', 58, '#2ECC71'], ['Storage', 25, '#32D6EC'], ['Cache', 6, '#7F9BB2']].map(([n, p, c]) => `
+            <div class="text-[10px]">
+              <div class="flex justify-between mb-0.5"><span class="text-[#9FB6CA]">${n}</span><span class="mono font-bold">${p}%</span></div>
+              <div class="h-1.5 rounded-full bg-[#071222]"><div class="h-full rounded-full" style="width:${p}%;background:${c}"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="card px-5 py-3 flex items-center justify-between">
+        <div class="text-xs font-bold">Physical Ports — BoseTech Gateway (4/5 Active)</div>
+        <div class="flex gap-3">
+          ${[['WAN', true], ['LAN1', true], ['LAN2', true], ['LAN3', true], ['LAN4', false]].map(([p, on]) => `
+            <div class="px-3.5 py-1.5 rounded-lg border text-[11px] mono font-bold ${on ? 'bg-[#2ECC71]/15 border-[#2ECC71]/50 text-[#2ECC71]' : 'bg-[#071222] border-[#1E3A5F] text-[#7F9BB2]'}">${p}</div>
+          `).join('')}
+        </div>
+      </div>
+    `));
+
+    // 4. Topology
+    slides.push(wrapAppSlide(4, 'Topology Map', 'Overview', `
+      <div class="grid grid-cols-[1.5fr_1fr] gap-4 h-full">
+        <div class="card p-5 flex flex-col justify-between">
+          <div class="flex justify-between items-center">
+            <h2 class="text-lg font-extrabold">Network Topology</h2>
+            <div class="flex gap-2"><span class="px-2.5 py-1 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] text-[10px] font-bold">● Auto • 5s</span><span class="btn-dark px-3 py-1 text-[11px]">Refresh</span></div>
+          </div>
+          <svg viewBox="0 0 600 320" class="w-full h-[300px]">
+            <line x1="300" y1="52" x2="300" y2="128" stroke="#32D6EC" stroke-width="2.5"/>
+            <line x1="300" y1="168" x2="100" y2="255" stroke="#32D6EC" stroke-width="2.5"/>
+            <line x1="300" y1="168" x2="230" y2="255" stroke="#F5A623" stroke-width="2.5"/>
+            <line x1="300" y1="168" x2="370" y2="255" stroke="#2ECC71" stroke-width="2.5"/>
+            <line x1="300" y1="168" x2="500" y2="255" stroke="#38BDF8" stroke-width="2.5"/>
+            <circle cx="300" cy="40" r="24" fill="#0F233F" stroke="#E6F4F8" stroke-width="2"/>
+            <text x="300" y="44" text-anchor="middle" fill="#E6F4F8" font-size="10" font-weight="700">Internet</text>
+            <circle cx="300" cy="148" r="34" fill="#071222" stroke="#32D6EC" stroke-width="3"/>
+            <text x="300" y="145" text-anchor="middle" fill="#32D6EC" font-size="10" font-weight="800">BOSETECH</text>
+            <text x="300" y="159" text-anchor="middle" fill="#E6F4F8" font-size="9">Gateway</text>
+            <circle cx="100" cy="260" r="24" fill="#0F233F" stroke="#32D6EC" stroke-width="2.5"/><text x="100" y="257" text-anchor="middle" fill="#32D6EC" font-size="13" font-weight="800">7</text><text x="100" y="271" text-anchor="middle" fill="#9FB6CA" font-size="8">5 GHz</text>
+            <circle cx="230" cy="260" r="24" fill="#0F233F" stroke="#F5A623" stroke-width="2.5"/><text x="230" y="257" text-anchor="middle" fill="#F5A623" font-size="13" font-weight="800">2</text><text x="230" y="271" text-anchor="middle" fill="#9FB6CA" font-size="8">2.4 GHz</text>
+            <circle cx="370" cy="260" r="24" fill="#0F233F" stroke="#2ECC71" stroke-width="2.5"/><text x="370" y="257" text-anchor="middle" fill="#2ECC71" font-size="13" font-weight="800">2</text><text x="370" y="271" text-anchor="middle" fill="#9FB6CA" font-size="8">Wired</text>
+            <circle cx="500" cy="260" r="24" fill="#0F233F" stroke="#38BDF8" stroke-width="2.5"/><text x="500" y="257" text-anchor="middle" fill="#38BDF8" font-size="13" font-weight="800">4</text><text x="500" y="271" text-anchor="middle" fill="#9FB6CA" font-size="8">Nodes</text>
+          </svg>
+          <div class="text-xs text-[#7F9BB2]">Tap any hub node above to inspect attached devices and link rates.</div>
+        </div>
+        <div class="card p-5 space-y-3">
+          <div class="flex justify-between items-center"><h3 class="font-bold text-base">This Gateway</h3><span class="px-2.5 py-0.5 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] text-[10px] font-bold">Connected</span></div>
+          ${[
+            ['Platform', 'BoseTech OS'],
+            ['WAN IP', '192.168.0.210/24'],
+            ['Subnet', '192.168.1.0/24'],
+            ['Gateway', '192.168.1.1'],
+            ['Active DNS', '1.1.1.1, 8.8.8.8'],
+            ['Uptime', '6d 4h 23m'],
+            ['Storage', '96.5 MB free / 134.2 MB'],
+            ['Devices', '11 online']
+          ].map(([k, v]) => `
+            <div class="flex justify-between text-xs border-b border-[#1E3A5F]/60 pb-2"><span class="text-[#7F9BB2]">${k}</span><span class="mono font-semibold text-[#E6F4F8]">${v}</span></div>
+          `).join('')}
+        </div>
+      </div>
+    `));
+
+    // 5. Devices
+    slides.push(wrapAppSlide(5, 'Devices', 'Devices', `
+      <div class="flex items-end justify-between mb-3.5">
+        <div>
+          <h2 class="text-2xl font-extrabold">Devices</h2>
+          <p class="text-xs text-[#7F9BB2]">Manage connected clients, reserve static IPs, pause internet, or disconnect instantly.</p>
+        </div>
+        <div class="btn-cyan px-4 py-2 text-xs">+ Add static device</div>
+      </div>
+      <div class="flex gap-2 mb-3.5">
+        ${['All (11)', 'Online (11)', 'Offline (0)', 'Static IP (2)', 'Parental (1)', 'Limited (1)', 'Blocked (1)'].map((t, i) => `
+          <span class="px-3 py-1.5 rounded-full text-[11px] font-bold ${i === 0 ? 'bg-[#32D6EC]/20 text-[#32D6EC] border border-[#32D6EC]/50' : 'pill text-[#9FB6CA]'}">${t}</span>
+        `).join('')}
+      </div>
+      <div class="card overflow-hidden">
+        <div class="grid grid-cols-[1.6fr_1fr_0.9fr_1fr_0.6fr_0.6fr] px-4 py-2.5 bg-[#071222] text-[10px] font-bold text-[#7F9BB2] border-b border-[#1E3A5F]">
+          <span>DEVICE</span><span>NODE</span><span>CONNECTION</span><span>IP ADDRESS</span><span>BLOCK</span><span>ACTION</span>
+        </div>
+        ${[
+          ['Garden Sensor Hub', 'Gateway', '5 GHz • -63 dBm', '192.168.1.60', false],
+          ['Home Server (NAS)', 'office-node', 'Wired • lan1', '192.168.1.109', false],
+          ['Living Room TV', 'Gateway', '5 GHz • -48 dBm', '192.168.1.101', false],
+          ['Phone Pro 15', 'Gateway', '5 GHz • -52 dBm', '192.168.1.102', false],
+          ['Work Laptop', 'Gateway', '5 GHz • -57 dBm', '192.168.1.103', false],
+          ['Tablet Pro', 'Gateway', '5 GHz • -61 dBm', '192.168.1.105', true]
+        ].map(([name, node, conn, ip, blk]) => `
+          <div class="grid grid-cols-[1.6fr_1fr_0.9fr_1fr_0.6fr_0.6fr] items-center px-4 py-3 border-b border-[#1E3A5F]/50 text-xs">
+            <div class="font-bold text-[#E6F4F8]">${name}</div>
+            <div><span class="px-2 py-0.5 rounded bg-[#17345C] text-[#32D6EC] text-[10px] font-semibold">${node}</span></div>
+            <div class="text-[#9FB6CA]">${conn}</div>
+            <div class="mono">${ip}</div>
+            <div><span class="${blk ? 'toggle-on' : 'toggle-off'}"></span></div>
+            <div><span class="px-2.5 py-1 rounded bg-[#FF5C5C]/20 text-[#FF5C5C] text-[10px] font-bold">Kick</span></div>
+          </div>
+        `).join('')}
+      </div>
+    `));
+
+    // 6. Device Inspector Drawer
+    slides.push(wrapAppSlide(6, 'Device Inspector', 'Devices', `
+      <div class="grid grid-cols-[1.3fr_1fr] gap-5 h-full">
+        <div class="card p-4 opacity-60 space-y-2.5">
+          <div class="text-xs font-bold text-[#7F9BB2] mb-2">CONNECTED DEVICES LIST</div>
+          ${['Home Server (NAS)', 'Tablet Pro', 'Kitchen Speaker', 'Phone Pro 15', 'Living Room TV', 'Work Laptop'].map((d, i) => `
+            <div class="p-3 rounded-lg border ${i === 3 ? 'border-[#32D6EC] bg-[#32D6EC]/10 opacity-100' : 'border-[#1E3A5F] bg-[#071222]'} flex justify-between text-xs">
+              <span class="font-bold">${d}</span><span class="mono text-[#7F9BB2]">192.168.1.${101 + i}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="card p-5 border-[#32D6EC]/45 space-y-3">
+          <div class="flex justify-between items-start border-b border-[#1E3A5F] pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold">Phone Pro 15</h3>
+              <div class="text-[11px] mono text-[#7F9BB2]">DE:AD:BE:00:02:4A • -52 dBm</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] text-[10px] font-bold">Online</span>
+          </div>
+          ${[['Node', 'Gateway'], ['IP Address', '192.168.1.102'], ['Connection', '5 GHz'], ['Schedule', '21:00–07:00'], ['Lease Type', 'Dynamic (DHCP)']].map(([k, v]) => `
+            <div class="flex justify-between text-xs"><span class="text-[#7F9BB2]">${k}</span><span class="mono font-semibold">${v}</span></div>
+          `).join('')}
+          <div class="pt-2 space-y-2">
+            <div class="text-[11px] font-bold text-[#9FB6CA]">Friendly Name</div>
+            <div class="flex gap-2"><div class="flex-1 bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-1.5 text-xs">Phone Pro 15</div><span class="btn-cyan px-3 py-1.5 text-xs">Save</span></div>
+            <div class="text-[11px] font-bold text-[#9FB6CA]">Static IP Reservation</div>
+            <div class="flex gap-2"><div class="flex-1 bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-1.5 text-xs mono">192.168.1.102</div><span class="btn-cyan px-3 py-1.5 text-xs">Save</span></div>
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-xs font-bold">Bandwidth Limit (25 / 10 Mbps)</span>
+              <span class="toggle-on"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `));
+
+    // 7. Parental Controls
+    slides.push(wrapAppSlide(7, 'Parental Controls', 'Security & Shield', `
+      <div class="grid grid-cols-[1fr_1.4fr] gap-4 h-full">
+        <div class="card p-4 space-y-2.5">
+          <div class="text-xs font-bold text-[#7F9BB2] mb-1">SELECT DEVICE</div>
+          ${[['Phone Pro 15', 'Parental • 21:00–07:00', true], ['Tablet Pro', 'Paused', false], ['Console', 'Blocked', false], ['Work Laptop', 'Limit 25/10 Mbps', false]].map(([n, s, a]) => `
+            <div class="p-3 rounded-xl border ${a ? 'border-[#32D6EC] bg-[#32D6EC]/10' : 'border-[#1E3A5F] bg-[#071222]'}">
+              <div class="font-bold text-xs">${n}</div>
+              <div class="text-[10px] text-[#F5A623] mt-0.5">${s}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="card p-5 space-y-4">
+          <div class="flex justify-between items-center">
+            <div><h2 class="text-lg font-extrabold">Phone Pro 15</h2><div class="text-xs mono text-[#7F9BB2]">192.168.1.102</div></div>
+            <div class="flex gap-2">
+              <span class="btn-cyan px-3.5 py-1.5 text-xs">Pause Internet</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-[#FF5C5C]/20 text-[#FF5C5C] border border-[#FF5C5C]/40 text-xs font-bold">Block</span>
+            </div>
+          </div>
+          <div class="flex justify-between items-center border-t border-[#1E3A5F] pt-3">
+            <div><div class="text-xs font-bold">Parental Schedule</div><div class="text-[11px] text-[#7F9BB2]">Block internet automatically during bedtime or study hours.</div></div>
+            <span class="toggle-on"></span>
+          </div>
+          <div>
+            <div class="text-xs font-bold mb-2">Blocked Days</div>
+            <div class="flex gap-2">
+              ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => `
+                <span class="px-3 py-1.5 rounded-lg text-xs font-bold ${i < 5 ? 'bg-[#32D6EC]/20 text-[#32D6EC] border border-[#32D6EC]/50' : 'btn-dark text-[#7F9BB2]'}">${d}</span>
+              `).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg p-3 text-xs"><div class="text-[#7F9BB2] text-[10px]">From</div><div class="mono font-bold text-sm mt-0.5">09:00 PM</div></div>
+            <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg p-3 text-xs"><div class="text-[#7F9BB2] text-[10px]">To (Overnight)</div><div class="mono font-bold text-sm mt-0.5">07:00 AM</div></div>
+          </div>
+          <div class="flex justify-end gap-2"><span class="btn-dark px-4 py-2 text-xs">Remove limits</span><span class="btn-cyan px-4 py-2 text-xs">Save schedule</span></div>
+        </div>
+      </div>
+    `));
+
+    // 8. Main Wi-Fi
+    slides.push(wrapAppSlide(8, 'Main Wi-Fi', 'Wi-Fi & Mesh', `
+      ${subTabs(['Main Wi-Fi', 'Schedule', 'Guest Wi-Fi', 'IoT Wi-Fi', 'Channel Scanner', 'Operation Mode', 'Mesh'], 'Main Wi-Fi')}
+      <h2 class="text-xl font-extrabold mb-1">Main Wi-Fi</h2>
+      <p class="text-xs text-[#7F9BB2] mb-3.5">Configure wireless networks, channels, visibility, and QR sharing.</p>
+      <div class="flex gap-2 mb-4">
+        ${['2.4 GHz', '5 GHz', '6 GHz', 'All Bands'].map((b, i) => `<span class="px-4 py-1.5 rounded-lg text-xs font-bold ${i === 1 ? 'btn-cyan' : 'btn-dark'}">${b}</span>`).join('')}
+      </div>
+      <div class="card p-5 space-y-4 max-w-3xl">
+        <div class="flex justify-between items-center border-b border-[#1E3A5F] pb-3">
+          <div class="font-bold text-sm">5 GHz Wireless Settings — BoseTech-5G</div>
+          <div class="flex items-center gap-2 text-xs text-[#2ECC71] font-bold">Radio On <span class="toggle-on"></span></div>
+        </div>
+        <div class="grid grid-cols-[1fr_1.4fr] gap-4 items-center text-xs">
+          <span class="font-semibold text-[#9FB6CA]">Network Name (SSID)</span>
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 mono">BoseTech-5G</div>
+          <span class="font-semibold text-[#9FB6CA]">IP & DHCP Range</span>
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 mono text-[#32D6EC]">192.168.1.1/24 • .100 – .249</div>
+          <span class="font-semibold text-[#9FB6CA]">Channel Width</span>
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 mono">160 MHz (Auto Clear)</div>
+          <span class="font-semibold text-[#9FB6CA]">Enable SSID / Hide SSID</span>
+          <div class="flex items-center gap-6"><span class="flex items-center gap-2">Enabled <span class="toggle-on"></span></span><span class="flex items-center gap-2">Hidden <span class="toggle-off"></span></span></div>
+        </div>
+      </div>
+    `));
+
+    // 9. Wi-Fi Schedule
+    slides.push(wrapAppSlide(9, 'Wi-Fi Schedule', 'Wi-Fi & Mesh', `
+      ${subTabs(['Main Wi-Fi', 'Schedule', 'Guest Wi-Fi', 'IoT Wi-Fi', 'Channel Scanner', 'Operation Mode', 'Mesh'], 'Schedule')}
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">Wi-Fi Schedule</h2><p class="text-xs text-[#7F9BB2]">Automatically turn wireless radios off during quiet hours (supports overnight).</p></div>
+        <div class="btn-cyan px-4 py-2 text-xs">+ Add schedule</div>
+      </div>
+      <div class="card p-5 space-y-3">
+        <div class="p-4 rounded-xl bg-[#071222] border border-[#1E3A5F] flex justify-between items-center">
+          <div>
+            <div class="font-bold text-sm">BoseTech-2.4G <span class="ml-2 px-2 py-0.5 rounded bg-[#2ECC71]/15 text-[#2ECC71] text-[10px]">Active</span> <span class="ml-1 px-2 py-0.5 rounded bg-[#F5A623]/15 text-[#F5A623] text-[10px]">Overnight</span></div>
+            <div class="text-xs text-[#7F9BB2] mono mt-1">Off 23:30 – 06:30 • Weekdays (Mon–Fri)</div>
+          </div>
+          <div class="flex items-center gap-3"><span class="toggle-on"></span><span class="btn-dark px-3 py-1.5 text-xs">Edit</span><span class="px-3 py-1.5 rounded-lg bg-[#FF5C5C]/20 text-[#FF5C5C] text-xs font-bold">Remove</span></div>
+        </div>
+        <div class="text-xs font-bold text-[#7F9BB2] pt-2">Adopted Nodes Status</div>
+        <div class="grid grid-cols-3 gap-3 text-xs">
+          ${['garage-node', 'loft-node', 'office-node'].map(n => `
+            <div class="p-3 rounded-lg bg-[#071222] border border-[#1E3A5F] flex justify-between">
+              <span class="font-semibold">${n}</span><span class="text-[#2ECC71] font-bold">Synced</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `));
+
+    // 10. Guest Wi-Fi
+    slides.push(wrapAppSlide(10, 'Guest Wi-Fi', 'Wi-Fi & Mesh', `
+      ${subTabs(['Main Wi-Fi', 'Schedule', 'Guest Wi-Fi', 'IoT Wi-Fi', 'Channel Scanner', 'Operation Mode', 'Mesh'], 'Guest Wi-Fi')}
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">Guest Wi-Fi</h2><p class="text-xs text-[#7F9BB2]">Give visitors internet access without sharing your main password or LAN devices.</p></div>
+        <div class="flex items-center gap-3"><span class="px-2.5 py-1 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] text-xs font-bold">2/2 Active</span><span class="toggle-on"></span></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        ${['2.4 GHz', '5 GHz'].map(band => `
+          <div class="card p-5 space-y-3.5">
+            <div class="flex justify-between items-center"><div class="font-bold text-sm">BoseTech-Guest • ${band}</div><span class="toggle-on"></span></div>
+            <div><div class="text-[11px] text-[#7F9BB2] mb-1">Network Name (SSID)</div><div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs mono">BoseTech-Guest</div></div>
+            <div><div class="text-[11px] text-[#7F9BB2] mb-1">Security</div><div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs">WPA2 / WPA3 Mixed • Recommended</div></div>
+            <div><div class="text-[11px] text-[#7F9BB2] mb-1">Password <span class="text-[#2ECC71] font-bold ml-1">Strong</span></div><div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs mono">••••••••••••</div></div>
+            <div class="flex items-center justify-between text-xs pt-1"><span class="font-semibold">Client Isolation</span><span class="toggle-on"></span></div>
+          </div>
+        `).join('')}
+      </div>
+    `));
+
+    // 11. IoT Wi-Fi
+    slides.push(wrapAppSlide(11, 'IoT Wi-Fi', 'Wi-Fi & Mesh', `
+      ${subTabs(['Main Wi-Fi', 'Schedule', 'Guest Wi-Fi', 'IoT Wi-Fi', 'Channel Scanner', 'Operation Mode', 'Mesh'], 'IoT Wi-Fi')}
+      <h2 class="text-xl font-extrabold mb-1">IoT Wi-Fi</h2>
+      <p class="text-xs text-[#7F9BB2] mb-4">Dedicated 2.4 GHz network isolated for smart plugs, cameras, and home sensors.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="card p-5 space-y-3 border-[#2ECC71]/40">
+          <div class="flex justify-between items-center"><span class="font-bold text-sm">BoseTech-IoT • 2.4 GHz</span><span class="px-2 py-0.5 rounded bg-[#2ECC71]/15 text-[#2ECC71] text-[10px] font-bold">Active</span></div>
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs mono">BoseTech-IoT</div>
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs">Security: WPA2-PSK • Strong</div>
+          <div class="flex justify-between text-xs pt-1"><span>Block IoT-to-IoT & Admin Access</span><span class="toggle-on"></span></div>
+        </div>
+        <div class="card p-5 space-y-3 opacity-75">
+          <div class="flex justify-between items-center"><span class="font-bold text-sm">BoseTech-IoT • 5 GHz (Optional)</span><span class="toggle-off"></span></div>
+          <p class="text-xs text-[#7F9BB2] leading-relaxed">Keep disabled unless you have 5 GHz cameras or hubs — most smart devices connect strictly on 2.4 GHz.</p>
+        </div>
+      </div>
+    `));
+
+    // 12. Channel Scanner
+    slides.push(wrapAppSlide(12, 'Channel Scanner', 'Wi-Fi & Mesh', `
+      ${subTabs(['Main Wi-Fi', 'Schedule', 'Guest Wi-Fi', 'IoT Wi-Fi', 'Channel Scanner', 'Operation Mode', 'Mesh'], 'Channel Scanner')}
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">Channel Scanner</h2><p class="text-xs text-[#7F9BB2]">Detect nearby interference and switch to the clearest wireless channel.</p></div>
+        <div class="flex gap-2"><span class="btn-dark px-3.5 py-2 text-xs">Rescan</span><span class="btn-cyan px-4 py-2 text-xs">Use Clearest (Ch 11)</span></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        ${[['Ch 1', '1 AP', 45, '#F5A623'], ['Ch 6 (Now)', '2 APs', 78, '#FF5C5C'], ['Ch 11 (Best)', '0 APs', 12, '#2ECC71']].map(([c, sub, w, col]) => `
+          <div class="card p-4">
+            <div class="flex justify-between text-xs font-bold mb-2"><span>${c}</span><span style="color:${col}">${sub}</span></div>
+            <div class="h-3 rounded-full bg-[#071222]"><div class="h-full rounded-full" style="width:${w}%;background:${col}"></div></div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card overflow-hidden">
+        <div class="grid grid-cols-4 px-4 py-2.5 bg-[#071222] text-[10px] font-bold text-[#7F9BB2] border-b border-[#1E3A5F]">
+          <span>NEARBY NETWORK</span><span>CHANNEL</span><span>SIGNAL</span><span>IDENTIFIER</span>
+        </div>
+        ${[['Neighbor-5G', 'Ch 36', '-64 dBm', '11:22:33:44:55:66'], ['Office-AP', 'Ch 6', '-71 dBm', '22:33:44:55:66:77'], ['Apartment-2.4', 'Ch 1', '-79 dBm', '33:44:55:66:77:88']].map(([n, c, s, b]) => `
+          <div class="grid grid-cols-4 px-4 py-3 text-xs border-b border-[#1E3A5F]/50"><span class="font-bold">${n}</span><span class="mono">${c}</span><span class="mono text-[#32D6EC]">${s}</span><span class="mono text-[#7F9BB2]">${b}</span></div>
+        `).join('')}
+      </div>
+    `));
+
+    // 13. Mesh Wi-Fi
+    slides.push(wrapAppSlide(13, 'Mesh Wi-Fi', 'Wi-Fi & Mesh', `
+      ${subTabs(['Main Wi-Fi', 'Schedule', 'Guest Wi-Fi', 'IoT Wi-Fi', 'Channel Scanner', 'Operation Mode', 'Mesh'], 'Mesh')}
+      <h2 class="text-xl font-extrabold mb-1">Mesh Wi-Fi & Roaming</h2>
+      <p class="text-xs text-[#7F9BB2] mb-4">Blanket your home in one seamless network with automatic node handoff.</p>
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        <div class="card p-4"><div class="text-xs text-[#7F9BB2]">Active Nodes</div><div class="text-2xl font-extrabold text-[#32D6EC] mt-1">4 Nodes</div></div>
+        <div class="card p-4"><div class="text-xs text-[#7F9BB2]">Primary Backhaul</div><div class="text-2xl font-extrabold text-[#2ECC71] mt-1">Wired Gigabit</div></div>
+        <div class="card p-4"><div class="text-xs text-[#7F9BB2]">Roaming Mode</div><div class="text-2xl font-extrabold text-[#E6F4F8] mt-1">Fast Handoff</div></div>
+      </div>
+      <div class="card p-5 space-y-4">
+        <div class="flex justify-between items-center border-b border-[#1E3A5F] pb-3"><div><div class="text-sm font-bold">Seamless Roaming</div><div class="text-xs text-[#7F9BB2]">Hand devices between BoseTech Nodes automatically without drops.</div></div><span class="toggle-on"></span></div>
+        <div class="flex justify-between items-center border-b border-[#1E3A5F] pb-3"><div><div class="text-sm font-bold">Band Steering</div><div class="text-xs text-[#7F9BB2]">Steer dual-band devices toward faster 5 GHz / 6 GHz channels.</div></div><span class="toggle-on"></span></div>
+        <div class="flex justify-between items-center"><div><div class="text-sm font-bold">Roaming Threshold</div><div class="text-xs text-[#7F9BB2]">Prompt weak clients to switch to a closer node.</div></div><div class="flex gap-2"><span class="btn-dark px-3 py-1 text-xs">-80 dBm</span><span class="btn-cyan px-3 py-1 text-xs">-75 dBm</span><span class="btn-dark px-3 py-1 text-xs">-70 dBm</span></div></div>
+      </div>
+    `));
+
+    // 14. Nodes Fleet
+    slides.push(wrapAppSlide(14, 'Nodes Fleet Manager', 'Nodes', `
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-2xl font-extrabold">BoseTech Nodes</h2><p class="text-xs text-[#7F9BB2]">Centralized adoption, sync status, and monitoring across every access point.</p></div>
+        <div class="flex gap-2"><span class="btn-dark px-3.5 py-2 text-xs">Refresh</span><span class="btn-cyan px-4 py-2 text-xs">+ Add Node</span></div>
+      </div>
+      <div class="card p-4 mb-4">
+        <div class="text-xs font-bold text-[#32D6EC] mb-2">READY TO ADD (2 DISCOVERED)</div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[#071222] border border-[#1E3A5F] flex justify-between items-center"><div><strong>study-node</strong><div class="mono text-[#7F9BB2]">192.168.1.40</div></div><span class="btn-cyan px-3 py-1 text-xs">Add</span></div>
+          <div class="p-3 rounded-lg bg-[#071222] border border-[#1E3A5F] flex justify-between items-center"><div><strong>garage-node</strong><div class="mono text-[#7F9BB2]">192.168.1.41</div></div><span class="btn-cyan px-3 py-1 text-xs">Add</span></div>
+        </div>
+      </div>
+      <div class="card overflow-hidden">
+        <div class="grid grid-cols-5 px-4 py-2.5 bg-[#071222] text-[10px] font-bold text-[#7F9BB2] border-b border-[#1E3A5F]"><span>NODE</span><span>MODE</span><span>STATUS</span><span>LINK</span><span>ACTION</span></div>
+        ${[['office-node', 'Adopted AP', 'Online • In Sync', 'Wired Gigabit'], ['loft-node', 'Adopted AP', 'Online • In Sync', '5 GHz Backhaul']].map(([n, m, s, l]) => `
+          <div class="grid grid-cols-5 items-center px-4 py-3 text-xs border-b border-[#1E3A5F]/50"><span class="font-bold">${n}</span><span>${m}</span><span class="text-[#2ECC71] font-bold">${s}</span><span>${l}</span><span class="btn-dark px-3 py-1 w-fit text-[11px]">Manage</span></div>
+        `).join('')}
+      </div>
+    `));
+
+    // 15. Internet (WAN)
+    slides.push(wrapAppSlide(15, 'Internet (WAN)', 'Internet (WAN)', `
+      ${subTabs(['Connection & VLAN', 'Dual WAN', 'Dynamic DNS', 'IPv6'], 'Connection & VLAN')}
+      <div class="grid grid-cols-[1.2fr_1fr] gap-4">
+        <div class="card p-5 space-y-3">
+          <div class="flex justify-between items-center"><h3 class="font-bold text-sm">Live WAN Status</h3><span class="px-2.5 py-0.5 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] text-[10px] font-bold">Connected</span></div>
+          ${[['IP Address', '192.168.0.210/24'], ['Subnet', '192.168.0.0/24'], ['Gateway', '192.168.0.1'], ['Active DNS', '1.1.1.1, 8.8.8.8'], ['Uptime', '6d 4h 23m']].map(([k, v]) => `
+            <div class="flex justify-between text-xs border-b border-[#1E3A5F]/50 pb-2"><span class="text-[#7F9BB2]">${k}</span><span class="mono font-semibold">${v}</span></div>
+          `).join('')}
+          <div class="flex gap-2 pt-1"><span class="btn-cyan px-4 py-2 text-xs">Test Internet</span><span class="btn-dark px-4 py-2 text-xs">Reconnect</span></div>
+        </div>
+        <div class="card p-5 space-y-3">
+          <h3 class="font-bold text-sm">Connection & Upstream DNS</h3>
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg p-3 text-xs">Connection Type: <strong>Automatic (DHCP)</strong></div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[#32D6EC]/15 border border-[#32D6EC]/50 text-[#32D6EC] font-bold text-center">Primary DNS</div>
+            <div class="p-2.5 rounded-lg btn-dark text-center">ISP Default</div>
+            <div class="p-2.5 rounded-lg btn-dark text-center">Shield DNS</div>
+            <div class="p-2.5 rounded-lg btn-dark text-center">Custom</div>
+          </div>
+        </div>
+      </div>
+    `));
+
+    // 16. Local Network
+    slides.push(wrapAppSlide(16, 'Local Network', 'Local Network', `
+      ${subTabs(['IP & DHCP', 'Interfaces', 'Active Leases (10)', 'DNS & Local Names', 'Ports & Routes'], 'IP & DHCP')}
+      <div class="card p-6 max-w-3xl space-y-4">
+        <h2 class="text-lg font-extrabold">LAN Subnet & DHCP Pool</h2>
+        ${[['Gateway Address', '192.168.1.1'], ['Subnet Mask', '255.255.255.0'], ['Pool Start', '192.168.1.100'], ['Pool End', '192.168.1.249']].map(([k, v]) => `
+          <div class="grid grid-cols-2 items-center text-xs border-b border-[#1E3A5F]/50 pb-3">
+            <span class="font-semibold text-[#9FB6CA]">${k}</span>
+            <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 mono font-bold text-[#32D6EC]">${v}</div>
+          </div>
+        `).join('')}
+        <div class="flex justify-between items-center text-xs"><span>Enable DHCP Server</span><span class="toggle-on"></span></div>
+      </div>
+    `));
+
+    // 17. DNS & Local Names
+    slides.push(wrapAppSlide(17, 'DNS & Local Names', 'Local Network', `
+      ${subTabs(['IP & DHCP', 'Interfaces', 'Active Leases (10)', 'DNS & Local Names', 'Ports & Routes'], 'DNS & Local Names')}
+      <div class="card p-6 max-w-3xl space-y-4">
+        <h2 class="text-lg font-extrabold">BoseTech DNS Resolver</h2>
+        <div class="grid grid-cols-2 items-center text-xs"><span class="font-semibold text-[#9FB6CA]">Local Domain Suffix</span><div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 mono">.lan</div></div>
+        <div class="grid grid-cols-2 items-center text-xs"><span class="font-semibold text-[#9FB6CA]">DNS Service Port</span><div class="bg-[#071222] border border-[#32D6EC]/50 rounded-lg px-3 py-2 mono text-[#32D6EC]">3000 (Encrypted Filtering)</div></div>
+        <div class="flex justify-between items-center text-xs border-t border-[#1E3A5F] pt-3"><div><div class="font-bold">DNS Rebind Protection</div><div class="text-[11px] text-[#7F9BB2]">Blocks suspicious external responses targeting private LAN IPs.</div></div><span class="toggle-on"></span></div>
+        <div class="flex justify-end"><span class="btn-cyan px-5 py-2 text-xs">Apply DNS Settings</span></div>
+      </div>
+    `));
+
+    // 18. Network Segments
+    slides.push(wrapAppSlide(18, 'Network Segments', 'Network Segments', `
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">Network Segments</h2><p class="text-xs text-[#7F9BB2]">Isolated wired and wireless VLANs with separate IPs, DHCP, and shield rules.</p></div>
+        <div class="flex gap-2"><span class="btn-dark px-3.5 py-2 text-xs">VLAN Mode: On</span><span class="btn-cyan px-4 py-2 text-xs">+ New Segment</span></div>
+      </div>
+      <div class="grid grid-cols-3 gap-3.5 mb-4">
+        ${[['Guest', 'VLAN 10', 'Internet only • Isolated', '#32D6EC'], ['IoT', 'VLAN 20', 'Smart home • One-way LAN', '#F5A623'], ['Kids', 'VLAN 30', 'Safe internet • Scheduled', '#2ECC71'], ['Cameras', 'VLAN 40', 'No internet • Local only', '#FF5C5C'], ['Servers', 'VLAN 50', 'Homelab & NAS access', '#38BDF8'], ['Custom', 'Flexible', 'Custom IP, Wi-Fi & ports', '#9FB6CA']].map(([n, v, d, c]) => `
+          <div class="card p-4">
+            <div class="flex justify-between items-center"><span class="font-bold text-sm">${n}</span><span class="mono text-[10px] font-bold" style="color:${c}">${v}</span></div>
+            <div class="text-[11px] text-[#7F9BB2] mt-1">${d}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card px-5 py-3 flex items-center justify-between text-xs"><span class="font-bold">LAN Port Assignment</span><div class="flex gap-2"><span class="pill px-3 py-1 mono">LAN1: Main</span><span class="pill px-3 py-1 mono">LAN2: Main</span><span class="pill px-3 py-1 mono text-[#32D6EC]">LAN3: VLAN 50</span><span class="pill px-3 py-1 mono text-[#F5A623]">LAN4: VLAN 20</span></div></div>
+    `));
+
+    // 19. Operation Mode
+    slides.push(wrapAppSlide(19, 'Operation Mode', 'Wi-Fi & Mesh', `
+      ${subTabs(['Main Wi-Fi', 'Schedule', 'Guest Wi-Fi', 'IoT Wi-Fi', 'Channel Scanner', 'Operation Mode', 'Mesh'], 'Operation Mode')}
+      <h2 class="text-xl font-extrabold mb-1">Operation Mode</h2>
+      <p class="text-xs text-[#7F9BB2] mb-4">Switch how this BoseTech unit operates on your network.</p>
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        <div class="card p-5 border-[#32D6EC] bg-[#32D6EC]/5"><div class="flex justify-between items-center mb-2"><span class="font-bold text-sm">Gateway Mode</span><span class="px-2 py-0.5 rounded bg-[#2ECC71]/15 text-[#2ECC71] text-[10px] font-bold">Active</span></div><p class="text-xs text-[#9FB6CA]">Primary router, DHCP server, Shield firewall, and internet gateway.</p></div>
+        <div class="card p-5"><div class="font-bold text-sm mb-2">Wired Access Point</div><p class="text-xs text-[#7F9BB2]">Connect via Ethernet cable to extend Wi-Fi and LAN ports seamlessly.</p></div>
+        <div class="card p-5"><div class="font-bold text-sm mb-2">Wireless Bridge</div><p class="text-xs text-[#7F9BB2]">Connect wirelessly to your main gateway to extend coverage without cables.</p></div>
+      </div>
+      <div class="card p-5 max-w-md flex justify-between text-xs"><div><div class="text-[#7F9BB2]">Gateway IP</div><div class="mono font-bold text-sm text-[#32D6EC]">192.168.1.1</div></div><div><div class="text-[#7F9BB2]">Subnet Mask</div><div class="mono font-bold text-sm">255.255.255.0</div></div></div>
+    `));
+
+    // 20. Traffic & Smart Queue (QoS)
+    slides.push(wrapAppSlide(20, 'Traffic & Smart Queue', 'Traffic & QoS', `
+      ${subTabs(['Live Monitor', 'Speed & Uptime', 'Usage History', 'Smart Queue'], 'Smart Queue')}
+      <div class="card p-6 max-w-3xl space-y-4">
+        <div class="flex justify-between items-center"><div><h2 class="text-xl font-extrabold">BoseTech Smart Queue</h2><p class="text-xs text-[#7F9BB2]">Keep calls, gaming, and streaming smooth under heavy load.</p></div><span class="toggle-on"></span></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-xl p-4"><div class="text-[11px] text-[#7F9BB2]">Measured Download</div><div class="text-2xl font-extrabold mono text-[#2ECC71] mt-1">250 Mbps</div></div>
+          <div class="bg-[#071222] border border-[#1E3A5F] rounded-xl p-4"><div class="text-[11px] text-[#7F9BB2]">Measured Upload</div><div class="text-2xl font-extrabold mono text-[#32D6EC] mt-1">50 Mbps</div></div>
+        </div>
+        <div class="flex justify-between items-center text-xs"><span class="font-semibold">Queue Mode</span><span class="pill px-4 py-1.5 font-bold text-[#32D6EC]">Simple (Fair Sharing)</span></div>
+        <div class="flex justify-end"><span class="btn-cyan px-6 py-2 text-xs">Apply Queue Settings</span></div>
+      </div>
+    `));
+
+    // 21. Speed & Uptime
+    slides.push(wrapAppSlide(21, 'Speed & Uptime', 'Traffic & QoS', `
+      ${subTabs(['Live Monitor', 'Speed & Uptime', 'Usage History', 'Smart Queue'], 'Speed & Uptime')}
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        <div class="card p-4"><div class="text-xs text-[#7F9BB2]">Availability</div><div class="text-3xl font-extrabold text-[#2ECC71] mono mt-1">99.86%</div><div class="text-[10px] text-[#7F9BB2] mt-1">2 brief drops logged</div></div>
+        <div class="card p-4"><div class="text-xs text-[#7F9BB2]">Latest Download</div><div class="text-3xl font-extrabold text-[#32D6EC] mono mt-1">264.1</div><div class="text-[10px] text-[#7F9BB2] mt-1">Mbps</div></div>
+        <div class="card p-4"><div class="text-xs text-[#7F9BB2]">Latest Upload</div><div class="text-3xl font-extrabold text-[#E6F4F8] mono mt-1">54.6</div><div class="text-[10px] text-[#7F9BB2] mt-1">Mbps • 17.5 ms loaded</div></div>
+      </div>
+      <div class="card p-5 flex items-center justify-between">
+        <div><div class="font-bold text-sm">Built-in Connectivity & Throughput Test</div><div class="text-xs text-[#7F9BB2]">Verify real ISP download, upload, and loaded latency with one tap.</div></div>
+        <div class="flex gap-2"><span class="btn-dark px-4 py-2 text-xs">Export CSV</span><span class="btn-cyan px-5 py-2 text-xs">Run Speed Test</span></div>
+      </div>
+    `));
+
+    // 22. VPN
+    slides.push(wrapAppSlide(22, 'BoseTech VPN', 'VPN', `
+      ${subTabs(['Built-in VPN', 'Mesh VPN'], 'Built-in VPN')}
+      <div class="flex gap-2 mb-4"><span class="btn-cyan px-4 py-1.5 text-xs">Server (Let Devices In)</span><span class="btn-dark px-4 py-1.5 text-xs">Client (Connect Out)</span><span class="btn-dark px-4 py-1.5 text-xs">Routing Rules</span></div>
+      <div class="card p-6 max-w-3xl space-y-4">
+        <h2 class="text-lg font-extrabold">Create Private VPN Server</h2>
+        <p class="text-xs text-[#7F9BB2]">Generates encrypted keys locally, opens the tunnel port automatically, and provides QR sharing.</p>
+        <div class="grid grid-cols-2 gap-4 text-xs">
+          <div><div class="text-[#7F9BB2] mb-1">Tunnel Subnet</div><div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 mono">10.66.66.1/24</div></div>
+          <div><div class="text-[#7F9BB2] mb-1">Listen Port (UDP)</div><div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 mono">51820</div></div>
+        </div>
+        <div class="btn-cyan px-5 py-2.5 text-xs w-fit">Create VPN Server & QR Code</div>
+      </div>
+    `));
+
+    // 23. Access Map
+    slides.push(wrapAppSlide(23, 'Access Map', 'Security & Shield', `
+      ${subTabs(['Protection', 'Parental Controls', 'Port Forwarding', 'Firewall', 'Access Map'], 'Access Map')}
+      <h2 class="text-xl font-extrabold mb-1">Access Map</h2>
+      <p class="text-xs text-[#7F9BB2] mb-4">Read-only overview of what each network segment can reach.</p>
+      <div class="card overflow-hidden max-w-3xl">
+        <div class="grid grid-cols-4 px-4 py-2.5 bg-[#071222] text-[10px] font-bold text-[#7F9BB2] border-b border-[#1E3A5F]"><span>FROM</span><span>TO</span><span>POLICY</span><span>ISOLATION</span></div>
+        ${[['Main LAN', 'Internet', 'Allowed', '#2ECC71', 'Trusted'], ['Guest Wi-Fi', 'Main LAN', 'Blocked', '#FF5C5C', 'Isolated'], ['IoT Network', 'Main LAN', 'Blocked', '#FF5C5C', 'One-Way'], ['Guest Wi-Fi', 'Internet', 'Allowed', '#2ECC71', 'Isolated']].map(([f, t, p, c, iso]) => `
+          <div class="grid grid-cols-4 items-center px-4 py-3 text-xs border-b border-[#1E3A5F]/50"><span class="font-bold">${f}</span><span>${t}</span><span class="font-bold" style="color:${c}">${p}</span><span class="text-[#9FB6CA]">${iso}</span></div>
+        `).join('')}
+      </div>
+    `));
+
+    // 24. Network Doctor
+    slides.push(wrapAppSlide(24, 'Network Doctor', 'Diagnostics & Logs', `
+      ${subTabs(['Network Doctor', 'Config Health', 'Diagnostics', 'System Log'], 'Network Doctor')}
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">Network Doctor</h2><p class="text-xs text-[#7F9BB2]">Read-only health verification of your BoseTech Gateway.</p></div>
+        <span class="btn-cyan px-4 py-2 text-xs">Re-run Checks</span>
+      </div>
+      <div class="card p-5 space-y-3 max-w-3xl">
+        <div class="text-sm font-bold text-[#2ECC71] mb-1">Everything looks healthy (4/4 Passed)</div>
+        ${['Internet connection is up and responding', 'Memory usage is healthy (58% utilized)', 'All Wi-Fi radios are active and responding', 'No error-level events in recent system logs'].map(txt => `
+          <div class="p-3 rounded-lg bg-[#071222] border border-[#1E3A5F] flex justify-between items-center text-xs">
+            <span>${txt}</span><span class="px-2.5 py-0.5 rounded-full bg-[#2ECC71]/15 text-[#2ECC71] font-bold text-[10px]">Healthy</span>
+          </div>
+        `).join('')}
+      </div>
+    `));
+
+    // 25. Change History
+    slides.push(wrapAppSlide(25, 'Change History', 'System & Admin', `
+      ${subTabs(['Firmware & Backup', 'Software', 'Administration', 'Change History', 'LED Config'], 'Change History')}
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">Change History</h2><p class="text-xs text-[#7F9BB2]">Audit log of confirmed changes with one-tap rollback safety.</p></div>
+        <span class="btn-dark px-3.5 py-2 text-xs">Refresh</span>
+      </div>
+      <div class="card p-4 space-y-3 max-w-3xl">
+        ${[['12/26/2026, 01:12 AM', 'LED Indicator Rules', 'Updated status blink interval to 50 ms'], ['12/24/2026, 09:40 PM', 'Wireless Settings', 'Enabled 160 MHz channel width on 5 GHz'], ['12/22/2026, 04:15 PM', 'DNS & Shield', 'Configured encrypted DNS port 3000']].map(([ts, mod, desc]) => `
+          <div class="p-4 rounded-xl bg-[#071222] border border-[#1E3A5F] flex justify-between items-center text-xs">
+            <div><div class="mono text-[#7F9BB2] text-[10px]">${ts}</div><div class="font-bold text-sm mt-0.5">${mod}</div><div class="text-[#9FB6CA]">${desc}</div></div>
+            <div class="flex gap-2"><span class="btn-dark px-3 py-1.5">View Diff</span><span class="btn-cyan px-3 py-1.5">Undo</span></div>
+          </div>
+        `).join('')}
+      </div>
+    `));
+
+    // 26. Software & Updates
+    slides.push(wrapAppSlide(26, 'Software & Updates', 'System & Admin', `
+      ${subTabs(['Firmware & Backup', 'Software', 'Administration', 'Change History', 'LED Config'], 'Software')}
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">BoseTech OS & Fleet Updates</h2><p class="text-xs text-[#7F9BB2]">Free storage: 92.0 MB • Auto-check every 12h</p></div>
+        <span class="btn-cyan px-4 py-2 text-xs">Check for Updates</span>
+      </div>
+      <div class="card overflow-hidden">
+        <div class="grid grid-cols-5 px-4 py-2.5 bg-[#071222] text-[10px] font-bold text-[#7F9BB2] border-b border-[#1E3A5F]"><span>UNIT</span><span>ROLE</span><span>CURRENT</span><span>LATEST</span><span>ACTION</span></div>
+        ${[['bosetech-gateway', 'Primary Gateway', '1.0.0', '1.0.4', 'Update'], ['garage-node', 'Adopted AP', '1.0.0', '1.0.4', 'Update'], ['loft-node', 'Adopted AP', '1.0.4', '1.0.4', 'Up to date']].map(([u, r, c, l, a]) => `
+          <div class="grid grid-cols-5 items-center px-4 py-3 text-xs border-b border-[#1E3A5F]/50"><span class="font-bold mono">${u}</span><span>${r}</span><span class="mono">${c}</span><span class="mono text-[#32D6EC]">${l}</span><span>${a === 'Update' ? '<span class="btn-cyan px-3 py-1 text-[11px]">Update</span>' : '<span class="text-[#2ECC71] font-bold">Up to date</span>'}</span></div>
+        `).join('')}
+      </div>
+    `));
+
+    // 27. LED Config + Brand Closing
+    slides.push(wrapAppSlide(27, 'LED Config', 'System & Admin', `
+      ${subTabs(['Firmware & Backup', 'Software', 'Administration', 'Change History', 'LED Config'], 'LED Config')}
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="text-xl font-extrabold">LED Config</h2><p class="text-xs text-[#7F9BB2]">Control status indicator LEDs, Night Mode, activity triggers, and blink timers.</p></div>
+        <div class="flex gap-2"><span class="btn-dark px-3.5 py-2 text-xs">Turn All Off</span><span class="btn-cyan px-4 py-2 text-xs">+ Add LED Rule</span></div>
+      </div>
+      <div class="grid grid-cols-[1.3fr_1fr] gap-4">
+        <div class="card p-5 space-y-3 text-xs">
+          ${[['LED Name', 'Status LED (blue:status)'], ['Trigger', 'Network Activity'], ['Interface', 'WAN / LAN Traffic'], ['Blink Interval', '50 ms']].map(([k, v]) => `
+            <div class="grid grid-cols-2 items-center border-b border-[#1E3A5F]/50 pb-2.5"><span class="text-[#9FB6CA] font-semibold">${k}</span><div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-1.5 mono">${v}</div></div>
+          `).join('')}
+          <div class="flex justify-between items-center pt-1"><span class="font-bold">Default State</span><span class="toggle-on"></span></div>
+        </div>
+        <div class="card p-6 flex flex-col items-center justify-center text-center border-[#32D6EC]/40">
+          ${boseLogo(54)}
+          <div class="text-2xl font-extrabold tracking-[0.09em] text-[#32D6EC] mt-4">BOSETECH</div>
+          <div class="text-sm text-[#E6F4F8] font-semibold mt-1">Made by BoseTech</div>
+          <div class="text-xs text-[#7F9BB2] mt-2">Complete 27-Page Visual Console Blueprint</div>
+        </div>
+      </div>
+    `));
+
+    // 28. Android App Companion Preview
+    slides.push(`
+      <section class="slide-container">
+        <div class="h-[52px] shrink-0 bg-[#071222] border-b border-[#1E3A5F] px-6 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            ${boseLogo(26)}
+            <span class="text-[14px] font-extrabold tracking-[0.08em] text-[#32D6EC]">BOSETECH</span>
+            <span class="text-[11px] text-[#7F9BB2]">• Mobile App Companion</span>
+          </div>
+          <span class="mono text-[10px] font-semibold text-[#32D6EC]">Mobile View</span>
+        </div>
+        <div class="flex-1 bg-[#0A192F] p-8 flex items-center justify-center gap-12">
+          <!-- Phone Frame 1: Quick Console -->
+          <div class="w-[260px] h-[540px] rounded-[34px] bg-[#071222] border-[6px] border-[#1E3A5F] shadow-2xl overflow-hidden flex flex-col">
+            <div class="h-6 bg-[#040B16] flex items-center justify-center"><div class="w-16 h-3 rounded-full bg-[#0F233F]"></div></div>
+            <div class="px-4 py-3 bg-[#071222] border-b border-[#1E3A5F] flex items-center justify-between">
+              <span class="text-xs font-extrabold tracking-[0.08em] text-[#32D6EC]">BOSETECH</span>
+              <span class="btn-cyan px-2.5 py-1 text-[10px]">Reload</span>
+            </div>
+            <div class="px-2.5 py-2 bg-[#0F233F] border-b border-[#1E3A5F] grid grid-cols-4 gap-1.5 text-[9px] font-bold text-center">
+              <div class="btn-dark py-1.5">.1.1</div>
+              <div class="btn-dark py-1.5">.0.1</div>
+              <div class="btn-cyan py-1.5">DNS :3000</div>
+              <div class="btn-dark py-1.5">Settings</div>
+            </div>
+            <div class="h-[3px] bg-[#0A192F]"><div class="h-full w-3/4 bg-[#32D6EC]"></div></div>
+            <div class="flex-1 p-3.5 space-y-3 bg-[#0A192F]">
+              <div class="card p-3">
+                <div class="text-[10px] font-bold">BoseTech Gateway</div>
+                <div class="text-[9px] text-[#2ECC71] font-semibold mt-0.5">● Connected • 192.168.1.1</div>
+              </div>
+              <div class="card p-3">
+                <div class="text-[10px] font-bold mb-1.5">Live Traffic</div>
+                <svg viewBox="0 0 200 55" class="w-full h-12">
+                  <path d="M0 46 Q30 40 55 28 T110 34 T160 12 T200 22" fill="none" stroke="#32D6EC" stroke-width="2.5"/>
+                  <path d="M0 46 Q30 40 55 28 T110 34 T160 12 T200 22 L200 55 L0 55 Z" fill="rgba(50,214,236,0.14)"/>
+                </svg>
+                <div class="flex justify-between text-[9px] mono mt-1"><span class="text-[#2ECC71]">↓ 142.5 Mbps</span><span class="text-[#32D6EC]">↑ 38.2 Mbps</span></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="card p-2.5"><div class="text-[9px] text-[#7F9BB2]">Devices</div><div class="text-sm font-extrabold">11</div></div>
+                <div class="card p-2.5"><div class="text-[9px] text-[#7F9BB2]">System</div><div class="text-sm font-extrabold text-[#32D6EC]">47°C</div></div>
+                <div class="card p-2.5"><div class="text-[9px] text-[#7F9BB2]">Wi-Fi</div><div class="text-[11px] font-bold text-[#2ECC71]">3 Radios</div></div>
+                <div class="card p-2.5"><div class="text-[9px] text-[#7F9BB2]">Shield</div><div class="text-[11px] font-bold text-[#2ECC71]">Active</div></div>
+              </div>
+            </div>
+            <div class="py-2 bg-[#071222] border-t border-[#1E3A5F] text-center text-[9px] text-[#7F9BB2]">Made by BoseTech</div>
+          </div>
+
+          <!-- Phone Frame 2: Settings Dialog -->
+          <div class="w-[260px] h-[540px] rounded-[34px] bg-[#071222] border-[6px] border-[#1E3A5F] shadow-2xl overflow-hidden flex flex-col">
+            <div class="h-6 bg-[#040B16] flex items-center justify-center"><div class="w-16 h-3 rounded-full bg-[#0F233F]"></div></div>
+            <div class="flex-1 bg-[#0A192F]/90 p-4 flex items-center justify-center">
+              <div class="card w-full p-4 border-[#32D6EC]/50 shadow-2xl space-y-3">
+                <div class="text-sm font-extrabold text-[#E6F4F8]">BoseTech Settings</div>
+                <div>
+                  <div class="text-[10px] text-[#7F9BB2] mb-1">Gateway Address</div>
+                  <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs mono text-[#32D6EC]">192.168.1.1</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-[#7F9BB2] mb-1">Service Port</div>
+                  <div class="bg-[#071222] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs mono text-[#E6F4F8]">3000</div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                  <span class="btn-dark px-3 py-1.5 text-[10px]">Cancel</span>
+                  <span class="btn-cyan px-4 py-1.5 text-[10px]">Save</span>
+                </div>
+              </div>
+            </div>
+            <div class="py-2 bg-[#071222] border-t border-[#1E3A5F] text-center text-[9px] text-[#7F9BB2]">Made by BoseTech</div>
+          </div>
+
+          <!-- Phone Frame 3: Offline Screen -->
+          <div class="w-[260px] h-[540px] rounded-[34px] bg-[#071222] border-[6px] border-[#1E3A5F] shadow-2xl overflow-hidden flex flex-col">
+            <div class="h-6 bg-[#040B16] flex items-center justify-center"><div class="w-16 h-3 rounded-full bg-[#0F233F]"></div></div>
+            <div class="flex-1 bg-[#0A192F] p-6 flex flex-col items-center justify-center text-center">
+              ${boseLogo(52)}
+              <div class="text-lg font-extrabold tracking-[0.09em] text-[#32D6EC] mt-4">BOSETECH</div>
+              <div class="text-xs text-[#7F9BB2] mt-2">Made by BoseTech</div>
+              <div class="btn-cyan px-6 py-2 text-xs mt-6">Retry</div>
+            </div>
+            <div class="py-2 bg-[#071222] border-t border-[#1E3A5F] text-center text-[9px] text-[#7F9BB2]">Made by BoseTech</div>
+          </div>
+        </div>
+      </section>
+    `);
+
+    document.getElementById('deck-root').innerHTML = slides.join('');
+  </script>
+</body>
+</html>
